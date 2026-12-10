@@ -28,6 +28,22 @@
     '</footer>');
 
   // External links always open in a new tab.
+  // Last update = time of the file's last commit on GitHub. Cached per tab to stay under the API limit (60/hour).
+  var file = decodeURIComponent(location.pathname.slice(new URL(root).pathname.length));
+  if (file === '' || file.endsWith('/')) file += 'index.html';
+  var key = 'updated:' + file, cached = sessionStorage.getItem(key);
+  var show = function (iso) {
+    var d = new Date(iso);
+    var txt = d.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ', ' +
+      d.toLocaleTimeString('he-IL', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit' });
+    document.querySelector('.site-footer').insertAdjacentHTML('afterbegin', '<p class="updated">עודכן לאחרונה: ' + txt + '</p>');
+  };
+  if (cached) show(cached);
+  else fetch('https://api.github.com/repos/GuyCarmi/carmilon/commits?per_page=1&path=' + encodeURIComponent(file))
+    .then(function (r) { return r.json(); })
+    .then(function (c) { var iso = c[0].commit.committer.date; sessionStorage.setItem(key, iso); show(iso); })
+    .catch(function () {});
+
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
     if (!a.href.startsWith(root)) { a.target = '_blank'; a.rel = 'noopener'; }
   });
