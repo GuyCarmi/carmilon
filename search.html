@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חיפוש | כרמילון הקבע</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="פירורי לחם">
+    <a href="./">ראשי</a><span aria-hidden="true">›</span>
+    <span>חיפוש</span>
+  </nav>
+
+  <h1>חיפוש באתר</h1>
+  <form class="search-box" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="מה מחפשים? למשל: שכר דירה" aria-label="חיפוש באתר" autofocus>
+  </form>
+  <p class="search-status" id="status" aria-live="polite"></p>
+  <ol class="results" id="results"></ol>
+</main>
+<script src="assets/site.js"></script>
+<script>
+// Client-side search over assets/search.json (built by check.py). Every word must appear in the page.
+// Quote marks are optional, so רמפ finds רמ"פ and רמ״פ.
+(function () {
+  var q = document.getElementById('q'), list = document.getElementById('results'), status = document.getElementById('status');
+  var pages = null, topics = {};
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var words = function (s) { return s.replace(/["'״׳`]/g, '').trim().split(/\s+/).filter(function (w) { return w.length > 1; }); };
+  var pattern = function (w) {
+    return w.split('').map(function (c) { return c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('["\'״׳`]?');
+  };
+
+  function snippet(text, regs) {
+    var m = regs[0].exec(text), at = m ? m.index : 0;
+    var start = Math.max(0, at - 70), end = Math.min(text.length, at + 160);
+    var s = esc(text.slice(start, end));
+    regs.forEach(function (r) { s = s.replace(new RegExp(r.source, 'gi'), '<mark>$&</mark>'); });
+    return (start ? '… ' : '') + s + (end < text.length ? ' …' : '');
+  }
+
+  function run() {
+    var ws = words(q.value);
+    history.replaceState(null, '', q.value ? '?q=' + encodeURIComponent(q.value) : location.pathname);
+    list.innerHTML = '';
+    if (!ws.length) { status.textContent = ''; return; }
+    var regs = ws.map(function (w) { return new RegExp(pattern(w), 'i'); });
+    var hits = pages.map(function (p) {
+      var score = 0;
+      for (var i = 0; i < regs.length; i++) {
+        var inTitle = regs[i].test(p.t), n = (p.x.match(new RegExp(regs[i].source, 'gi')) || []).length;
+        if (!inTitle && !n) return null;
+        score += (inTitle ? 20 : 0) + n;
+      }
+      return { p: p, score: score };
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
+
+    status.textContent = hits.length === 1 ? 'נמצא עמוד אחד' : hits.length ? 'נמצאו ' + hits.length + ' עמודים' : 'לא נמצאו תוצאות. נסו מילה אחרת או קצרה יותר.';
+    list.innerHTML = hits.map(function (h) {
+      var topic = topics[h.p.u.split('/')[0] + '/'];
+      return '<li><a href="' + h.p.u + '">' + esc(h.p.t) + '</a>' +
+        (topic && topic !== h.p.t ? '<small>' + esc(topic) + '</small>' : '') +
+        '<p>' + snippet(h.p.x, regs) + '</p></li>';
+    }).join('');
+  }
+
+  fetch('assets/search.json').then(function (r) { return r.json(); }).then(function (d) {
+    pages = d;
+    d.forEach(function (p) { if (/^[^/]+\/$/.test(p.u)) topics[p.u] = p.t; });
+    q.value = new URLSearchParams(location.search).get('q') || '';
+    q.addEventListener('input', run);
+    run();
+  }).catch(function () { status.textContent = 'החיפוש לא זמין כרגע.'; });
+})();
+</script>
+</body>
+</html>

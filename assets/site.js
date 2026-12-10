@@ -10,9 +10,14 @@
   document.body.insertAdjacentHTML('afterbegin',
     '<header class="site-header"><div class="inner">' +
     '<a href="' + root + '"><span class="mark" aria-hidden="true">★</span>כרמילון הקבע</a>' +
+    '<div class="tools">' +
+    (location.pathname.endsWith('/search.html') ? '' :
+      '<a class="search-btn" href="' + root + 'search.html" aria-label="חיפוש באתר" title="חיפוש באתר">' +
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">' +
+      '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>') +
     (location.href === root || location.href === root + 'index.html' ? '' :
       '<button type="button" class="back">→ חזרה</button>') +
-    '</div></header>');
+    '</div></div></header>');
 
   // Back: previous page if it was on this site, otherwise the home page.
   var back = document.querySelector('.site-header .back');
@@ -41,7 +46,8 @@
     if (at) at.insertAdjacentHTML('afterend', html);
     else document.querySelector('main').insertAdjacentHTML('afterbegin', html);
   };
-  if (cached) show(cached);
+  if (file === 'search.html') {}
+  else if (cached) show(cached);
   else fetch('https://api.github.com/repos/GuyCarmi/carmilon/commits?per_page=1&path=' + encodeURIComponent(file))
     .then(function (r) { return r.json(); })
     .then(function (c) { var iso = c[0].commit.committer.date; sessionStorage.setItem(key, iso); show(iso); })

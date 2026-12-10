@@ -12,6 +12,7 @@ repo `GuyCarmi/carmilon`, ענף `main`, כתובת https://guycarmi.github.io/c
 - `assets/site.js`: מזריק header ו-footer (זכויות שמורות, "נכתב ע"י כרמי", דיסקליימר). לא לכתוב footer בעמודים.
 - `assets/icons/<name>.svg`: אייקון לכל נושא ועמוד.
 - `assets/img/<page>/`: תמונות של העמוד.
+- `search.html` + `assets/search.json`: חיפוש באתר בלי שרת. את האינדקס בונה `check.py` מכל העמודים (טקסט שבתוך `<main>`), ולכן חובה להריץ אותו לפני כל push ולהעלות גם את `search.json`.
 - `_template.html`: תבנית לעמוד תוכן, עם כל הרכיבים (note, contact, figure, links/btn).
 
 ## הוספת עמוד
