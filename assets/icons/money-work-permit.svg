@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <title>היתר עבודה פרטית</title>
-  <rect x="5" y="14" width="34" height="24" rx="3" fill="#d4af37" fill-opacity="0.25"/>
-  <path d="M16 14 V10 C16 8 17 7 19 7 H25 C27 7 28 8 28 10 V14 M5 24 H39"/>
-  <circle cx="37" cy="36" r="7"/>
-  <path d="M34 36 L36.5 38.5 L40.5 33.5"/>
-</svg>
