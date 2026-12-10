@@ -9,7 +9,7 @@
 
   document.body.insertAdjacentHTML('afterbegin',
     '<header class="site-header"><div class="inner">' +
-    '<a href="' + root + '"><span class="mark" aria-hidden="true">★</span>כרמילון הקבע</a>' +
+    '<a class="brand" href="' + root + '"><img class="logo" src="' + root + 'assets/logo.svg" alt="כרמילון הקבע"></a>' +
     '<div class="tools">' +
     '<span class="pct" aria-hidden="true" hidden>0%</span>' +
     (location.pathname.endsWith('/search.html') ? '' :
@@ -17,7 +17,7 @@
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">' +
       '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>') +
     (location.href === root || location.href === root + 'index.html' ? '' :
-      '<button type="button" class="back">→ חזרה</button>') +
+      '<button type="button" class="back" aria-label="חזרה">→<span class="back-txt"> חזרה</span></button>') +
     '</div></div><div class="progress" aria-hidden="true"><span></span></div></header>');
 
   // Reading progress: a bar along the bottom of the sticky header, and the percent next to the buttons.

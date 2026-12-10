@@ -40,7 +40,16 @@ a:hover { color: var(--gold); }
 .site-header .pct { color: var(--gold-soft); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3.5ch; text-align: center; }
 .site-header .progress { position: absolute; inset-inline: 0; bottom: 0; height: 3px; }
 .site-header .progress span { display: block; height: 100%; width: 0; background: var(--gold-soft); box-shadow: 0 0 6px var(--gold); transition: width .1s linear; }
-.site-header .mark { color: var(--gold); font-size: 1.6rem; }
+.site-header .logo { height: 2.4rem; width: auto; display: block; }
+.site-header .back { white-space: nowrap; }
+@media (max-width: 480px) {
+  .site-header .inner { gap: .5rem; padding-inline: .8rem; }
+  .site-header .logo { height: 1.7rem; }
+  .site-header .back { padding-inline: .75rem; }
+  .site-header .back-txt { display: none; }
+  .site-header .tools { gap: .4rem; }
+}
+.hero-logo { height: clamp(4.5rem, 13vw, 7.5rem); width: auto; max-width: 100%; display: block; margin: 0 auto .6rem; }
 .site-header .tools { margin-inline-start: auto; display: flex; align-items: center; gap: .6rem; }
 .site-header .search-btn {
   width: 2.5rem; height: 2.5rem; justify-content: center; border-radius: 50%;
