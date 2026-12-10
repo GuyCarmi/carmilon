@@ -4,6 +4,9 @@
   var root = new URL('..', document.currentScript.src).href;
   var year = new Date().getFullYear();
 
+  if (!document.querySelector('link[rel="icon"]'))
+    document.head.insertAdjacentHTML('beforeend', '<link rel="icon" href="' + root + 'assets/icons/favicon.svg">');
+
   document.body.insertAdjacentHTML('afterbegin',
     '<header class="site-header"><div class="inner">' +
     '<a href="' + root + '"><span class="mark" aria-hidden="true">★</span>כרמילון הקבע</a>' +

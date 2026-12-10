@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>העתקת דירה</title>
+  <path d="M4 12 H29 V34 H4 Z" fill="#d4af37" fill-opacity="0.25"/>
+  <path d="M29 19 H37 L44 26 V34 H29"/>
+  <path d="M33 19 V26 H44"/>
+  <circle cx="12" cy="36" r="4"/>
+  <circle cx="36" cy="36" r="4"/>
+  <path d="M10 23 L16.5 17 L23 23 M12 22 V28 H21 V22"/>
+</svg>

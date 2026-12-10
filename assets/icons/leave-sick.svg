@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>ימי מחלה</title>
+  <path d="M20 8 A4 4 0 0 1 28 8 V30 A8 8 0 1 1 20 30 Z"/>
+  <circle cx="24" cy="36" r="4" fill="#d4af37" fill-opacity="0.25"/>
+  <path d="M24 32 V16"/>
+  <path d="M33 12 H38 M33 18 H37 M33 24 H38"/>
+</svg>
