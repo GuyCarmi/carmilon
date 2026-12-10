@@ -119,7 +119,9 @@ th { background: var(--navy-600); color: var(--gold-soft); }
 .site-footer { background: var(--navy-900); border-top: 2px solid var(--gold); text-align: center; padding: 1.2rem; font-size: .9rem; color: var(--muted); }
 .site-footer p { margin: .3rem auto; max-width: 50rem; }
 .site-footer .copy { color: var(--gold-soft); }
-.site-footer .updated { color: var(--gold); font-weight: 600; }
+.updated { color: var(--gold-soft); font-size: .9rem; margin: .3rem 0 0; }
+.updated::before { content: "↻ "; }
+.hero .updated, .hero + .updated { text-align: center; }
 
 @media (max-width: 600px) {
   table { display: block; overflow-x: auto; }

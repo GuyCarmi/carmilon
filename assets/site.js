@@ -36,7 +36,10 @@
     var d = new Date(iso);
     var txt = d.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ', ' +
       d.toLocaleTimeString('he-IL', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit' });
-    document.querySelector('.site-footer').insertAdjacentHTML('afterbegin', '<p class="updated">עודכן לאחרונה: ' + txt + '</p>');
+    var at = document.querySelector('.asof') || document.querySelector('.page-head') || document.querySelector('.hero');
+    var html = '<p class="updated">עודכן לאחרונה: ' + txt + '</p>';
+    if (at) at.insertAdjacentHTML('afterend', html);
+    else document.querySelector('main').insertAdjacentHTML('afterbegin', html);
   };
   if (cached) show(cached);
   else fetch('https://api.github.com/repos/GuyCarmi/carmilon/commits?per_page=1&path=' + encodeURIComponent(file))
