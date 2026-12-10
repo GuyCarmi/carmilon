@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <title>משפחות במצבים מיוחדים</title>
-  <path d="M24 42 C10 33 5 25 5 17 C5 11 9.5 7 15 7 C19 7 22 9 24 12 C26 9 29 7 33 7 C38.5 7 43 11 43 17 C43 25 38 33 24 42 Z" fill="#d4af37" fill-opacity="0.25"/>
-  <circle cx="18" cy="19" r="2.5"/><circle cx="30" cy="19" r="2.5"/><circle cx="24" cy="25" r="2"/>
-  <path d="M14 29 C15 25.5 21 25.5 22 29 M26 29 C27 25.5 33 25.5 34 29"/>
-</svg>
