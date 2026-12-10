@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>כרטיס נטען ושי</title>
+  <rect x="5" y="18" width="38" height="24" rx="3"/>
+  <path d="M24 18 V42"/>
+  <path d="M5 27 H43"/>
+  <path d="M24 18 C20 10 12 10 14 15 C15 18 24 18 24 18"/>
+  <path d="M24 18 C28 10 36 10 34 15 C33 18 24 18 24 18"/>
+</svg>
