@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>כרטיס חבר</title>
+  <rect x="4" y="11" width="40" height="27" rx="4" fill="#d4af37" fill-opacity="0.15"/>
+  <path d="M4 19 H44"/>
+  <rect x="9" y="25" width="8" height="6" rx="1"/>
+  <path d="M24 31 H38"/>
+</svg>
