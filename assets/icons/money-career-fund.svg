@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <title>קרן הקבע</title>
-  <path d="M24 30 C16 24 10 20 10 14 C10 10 13 7 16.5 7 C20 7 22 9 24 12 C26 9 28 7 31.5 7 C35 7 38 10 38 14 C38 20 32 24 24 30 Z" fill="#d4af37" fill-opacity="0.25"/>
-  <path d="M4 34 H12 L20 38 H30 C32 38 32 41 30 41 H21"/>
-  <path d="M12 44 H34 L44 36 C45 34 43 32 41 33 L33 38"/>
-</svg>

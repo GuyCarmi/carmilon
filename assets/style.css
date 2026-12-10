@@ -156,3 +156,5 @@ th { background: var(--navy-600); color: var(--gold-soft); }
 .results p { margin: 0; line-height: 1.7; }
 .results mark { background: rgba(212,175,55,.35); color: var(--text); border-radius: 3px; padding: 0 .1em; }
 .search-status { color: var(--muted); margin-top: 1rem; }
+
+bdi[dir="ltr"] { white-space: nowrap; }
