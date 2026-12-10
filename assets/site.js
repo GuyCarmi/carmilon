@@ -7,11 +7,20 @@
   document.body.insertAdjacentHTML('afterbegin',
     '<header class="site-header"><div class="inner">' +
     '<a href="' + root + '"><span class="mark" aria-hidden="true">★</span>כרמילון הקבע</a>' +
+    (location.href === root || location.href === root + 'index.html' ? '' :
+      '<button type="button" class="back">→ חזרה</button>') +
     '</div></header>');
+
+  // Back: previous page if it was on this site, otherwise the home page.
+  var back = document.querySelector('.site-header .back');
+  if (back) back.onclick = function () {
+    if (document.referrer.startsWith(root) && history.length > 1) history.back();
+    else location.href = root;
+  };
 
   document.body.insertAdjacentHTML('beforeend',
     '<footer class="site-footer">' +
-    '<p class="copy">© ' + year + ' כרמילון הקבע. כל הזכויות שמורות. נכתב ע"י כרמי.</p>' +
+    '<p class="copy">© ' + year + ' כרמילון הקבע. כל הזכויות שמורות. נכתב ע"י גיא כרמי.</p>' +
     '<p>המידע באתר נאסף ונכתב בתום לב, וייתכנו בו טעויות ואי-דיוקים. לפני קבלת החלטה, יש לבדוק מול הגורם המוסמך.</p>' +
     '</footer>');
 
