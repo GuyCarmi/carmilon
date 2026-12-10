@@ -21,12 +21,13 @@
     '</div></div><div class="progress" aria-hidden="true"><span></span></div></header>');
 
   // Reading progress: a bar along the bottom of the sticky header, and the percent next to the buttons.
-  // Lives inside the header, so it never covers page text. Hidden on pages that don't scroll.
+  // Lives inside the header, so it never covers page text. Only on reading pages (not on card hubs), and only if the page scrolls.
+  var reading = !!document.querySelector('article.content');
   var pct = document.querySelector('.site-header .pct'), bar = document.querySelector('.site-header .progress span'), ticking = false;
   var progress = function () {
     ticking = false;
     var max = document.documentElement.scrollHeight - innerHeight;
-    pct.hidden = bar.parentNode.hidden = max < 200;
+    pct.hidden = bar.parentNode.hidden = !reading || max < 200;
     var v = max > 0 ? Math.min(100, Math.max(0, Math.round(scrollY / max * 100))) : 0;
     pct.textContent = v + '%';
     bar.style.width = v + '%';
@@ -51,10 +52,13 @@
     '</footer>');
 
   // External links always open in a new tab.
-  // Last update = time of the file's last commit on GitHub. Cached per tab to stay under the API limit (60/hour).
+  // Last update = time of the file's last commit on GitHub. Cached per tab for 10 minutes to stay under the API limit (60/hour).
+  // (An open tab used to keep its first answer forever, so a long-open home page showed an old time.)
   var file = decodeURIComponent(location.pathname.slice(new URL(root).pathname.length));
   if (file === '' || file.endsWith('/')) file += 'index.html';
-  var key = 'updated:' + file, cached = sessionStorage.getItem(key);
+  var key = 'updated:' + file, cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(key)); } catch (e) {} // old entries were plain strings
+  if (!cached || !cached.t || Date.now() - cached.t > 600000) cached = null;
   var show = function (iso) {
     var d = new Date(iso);
     var txt = d.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ', ' +
@@ -65,10 +69,10 @@
     else document.querySelector('main').insertAdjacentHTML('afterbegin', html);
   };
   if (file === 'search.html') {}
-  else if (cached) show(cached);
+  else if (cached) show(cached.iso);
   else fetch('https://api.github.com/repos/GuyCarmi/carmilon/commits?per_page=1&path=' + encodeURIComponent(file))
     .then(function (r) { return r.json(); })
-    .then(function (c) { var iso = c[0].commit.committer.date; sessionStorage.setItem(key, iso); show(iso); })
+    .then(function (c) { var iso = c[0].commit.committer.date; sessionStorage.setItem(key, JSON.stringify({ iso: iso, t: Date.now() })); show(iso); })
     .catch(function () {});
 
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
@@ -88,7 +92,7 @@
         // refresh the shared files too, so the reload gets the new versions
         return Promise.all([root + 'assets/site.js', root + 'assets/style.css', root + 'assets/search.json']
           .map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); }))
-          .then(function () { location.reload(); });
+          .then(function () { sessionStorage.removeItem(key); location.reload(); });
       });
     }).catch(function () {}).then(function () { checking = false; });
   };
