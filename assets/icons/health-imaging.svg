@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>בדיקות דימות</title>
+  <rect x="6" y="6" width="36" height="36" rx="5"/>
+  <path d="M24 12 V36"/>
+  <path d="M16 17 C19 15 21 16 24 17 C27 16 29 15 32 17"/>
+  <path d="M15 23 C19 21 21 22 24 23 C27 22 29 21 33 23"/>
+  <path d="M16 29 C19 27 21 28 24 29 C27 28 29 27 32 29"/>
+</svg>
