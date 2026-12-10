@@ -11,13 +11,31 @@
     '<header class="site-header"><div class="inner">' +
     '<a href="' + root + '"><span class="mark" aria-hidden="true">★</span>כרמילון הקבע</a>' +
     '<div class="tools">' +
+    '<span class="pct" aria-hidden="true" hidden>0%</span>' +
     (location.pathname.endsWith('/search.html') ? '' :
       '<a class="search-btn" href="' + root + 'search.html" aria-label="חיפוש באתר" title="חיפוש באתר">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">' +
       '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>') +
     (location.href === root || location.href === root + 'index.html' ? '' :
       '<button type="button" class="back">→ חזרה</button>') +
-    '</div></div></header>');
+    '</div></div><div class="progress" aria-hidden="true"><span></span></div></header>');
+
+  // Reading progress: a bar along the bottom of the sticky header, and the percent next to the buttons.
+  // Lives inside the header, so it never covers page text. Hidden on pages that don't scroll.
+  var pct = document.querySelector('.site-header .pct'), bar = document.querySelector('.site-header .progress span'), ticking = false;
+  var progress = function () {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    pct.hidden = bar.parentNode.hidden = max < 200;
+    var v = max > 0 ? Math.min(100, Math.max(0, Math.round(scrollY / max * 100))) : 0;
+    pct.textContent = v + '%';
+    bar.style.width = v + '%';
+  };
+  var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  addEventListener('load', onScroll);
+  progress();
 
   // Back: previous page if it was on this site, otherwise the home page.
   var back = document.querySelector('.site-header .back');

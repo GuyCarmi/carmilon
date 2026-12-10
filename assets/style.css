@@ -37,6 +37,9 @@ a:hover { color: var(--gold); }
 }
 .site-header .inner { display: flex; align-items: center; gap: .8rem; padding: .8rem 1.2rem; max-width: 1100px; margin: auto; }
 .site-header a { text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.35rem; display: flex; align-items: center; gap: .6rem; }
+.site-header .pct { color: var(--gold-soft); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3.5ch; text-align: center; }
+.site-header .progress { position: absolute; inset-inline: 0; bottom: 0; height: 3px; }
+.site-header .progress span { display: block; height: 100%; width: 0; background: var(--gold-soft); box-shadow: 0 0 6px var(--gold); transition: width .1s linear; }
 .site-header .mark { color: var(--gold); font-size: 1.6rem; }
 .site-header .tools { margin-inline-start: auto; display: flex; align-items: center; gap: .6rem; }
 .site-header .search-btn {
