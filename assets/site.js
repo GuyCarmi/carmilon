@@ -56,4 +56,25 @@
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
     if (!a.href.startsWith(root)) { a.target = '_blank'; a.rel = 'noopener'; }
   });
+
+  // GitHub Pages lets browsers cache pages for 10 minutes, and phones restore open tabs without reloading.
+  // On load and on return to the tab: compare the shown page with the server's copy, and reload if it changed.
+  var page = location.href.split('#')[0];
+  var checking = false;
+  var checkFresh = function () {
+    if (checking || location.protocol === 'file:') return;
+    checking = true;
+    fetch(page, { cache: 'force-cache' }).then(function (r) { return r.text(); }).then(function (old) {
+      return fetch(page, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : old; }).then(function (fresh) {
+        if (fresh === old) return;
+        // refresh the shared files too, so the reload gets the new versions
+        return Promise.all([root + 'assets/site.js', root + 'assets/style.css', root + 'assets/search.json']
+          .map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); }))
+          .then(function () { location.reload(); });
+      });
+    }).catch(function () {}).then(function () { checking = false; });
+  };
+  checkFresh();
+  addEventListener('pageshow', function (e) { if (e.persisted) checkFresh(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkFresh(); });
 })();
