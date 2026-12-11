@@ -46,8 +46,9 @@
   };
 
   // WhatsApp share at the bottom of every page (not on search).
+  // On the home page it goes in the top section, under the search box.
   if (!location.pathname.endsWith('/search.html'))
-    document.querySelector('main').insertAdjacentHTML('beforeend',
+    (document.querySelector('.hero') || document.querySelector('main')).insertAdjacentHTML('beforeend',
       '<p class="share"><a class="btn form" href="https://wa.me/?text=' +
       encodeURIComponent(document.title + '\n' + location.origin + location.pathname) + '">' +
       '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +

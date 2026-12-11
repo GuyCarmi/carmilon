@@ -124,6 +124,7 @@ figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
 .share { text-align: center; margin: 2rem 0 0; }
 .share .btn { display: inline-flex; align-items: center; gap: .4rem; }
 .share .btn::after { content: none !important; }
+.hero .share { margin-top: 1.2rem; }
 
 /* Callouts */
 .note, .contact { border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.2rem 0; }
