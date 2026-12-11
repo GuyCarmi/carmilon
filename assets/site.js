@@ -61,8 +61,7 @@
   if (!cached || !cached.t || Date.now() - cached.t > 600000) cached = null;
   var show = function (iso) {
     var d = new Date(iso);
-    var txt = d.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ', ' +
-      d.toLocaleTimeString('he-IL', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit' });
+    var txt = d.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' });
     var at = document.querySelector('.asof') || document.querySelector('.page-head') || document.querySelector('.hero');
     var html = '<p class="updated">עודכן לאחרונה: ' + txt + '</p>';
     if (at) at.insertAdjacentHTML('afterend', html);
