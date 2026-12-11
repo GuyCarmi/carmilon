@@ -121,6 +121,9 @@ figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
 .btn.form { background: transparent; color: var(--gold-soft); border: 2px solid var(--gold); }
 .btn.form:hover { background: rgba(212,175,55,.15); }
 .btn[target="_blank"]::after { content: "↗"; font-size: .9em; }
+.share { text-align: center; margin: 2rem 0 0; }
+.share .btn { display: inline-flex; align-items: center; gap: .4rem; }
+.share .btn::after { content: none !important; }
 
 /* Callouts */
 .note, .contact { border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.2rem 0; }

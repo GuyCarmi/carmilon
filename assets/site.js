@@ -45,6 +45,15 @@
     else location.href = root;
   };
 
+  // WhatsApp share at the bottom of every page (not on search).
+  if (!location.pathname.endsWith('/search.html'))
+    document.querySelector('main').insertAdjacentHTML('beforeend',
+      '<p class="share"><a class="btn form" href="https://wa.me/?text=' +
+      encodeURIComponent(document.title + '\n' + location.href.split('#')[0]) + '">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z"/></svg>' +
+      ' שיתוף בוואטסאפ</a></p>');
+
   document.body.insertAdjacentHTML('beforeend',
     '<footer class="site-footer">' +
     '<p class="copy">© ' + year + ' כרמילון הקבע. כל הזכויות שמורות. נכתב ע"י גיא כרמי.</p>' +
