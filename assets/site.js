@@ -17,7 +17,7 @@
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">' +
       '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>') +
     (location.href === root || location.href === root + 'index.html' ? '' :
-      '<button type="button" class="back" aria-label="חזרה">→<span class="back-txt"> חזרה</span></button>') +
+      '<button type="button" class="back" aria-label="חזרה"><span class="back-txt">חזרה </span>←</button>') +
     '</div></div><div class="progress" aria-hidden="true"><span></span></div></header>');
 
   // Reading progress: a bar along the bottom of the sticky header, and the percent next to the buttons.
