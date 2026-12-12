@@ -46,13 +46,14 @@
   };
 
   // "In this page" list on long pages (5+ sections), like the one written by hand on the vacation page.
+  // A heading's data-toc gives a short name for the list.
   var art = document.querySelector('article.content');
   var hs = art ? art.querySelectorAll('h2') : [];
   if (hs.length >= 5 && !art.querySelector('nav[aria-label="בעמוד הזה"]')) {
     var items = [];
     hs.forEach(function (h, i) {
       if (!h.id) h.id = 's' + (i + 1);
-      items.push('<a href="#' + h.id + '">' + h.textContent + '</a>');
+      items.push('<a href="#' + h.id + '">' + (h.dataset.toc || h.textContent) + '</a>');
     });
     hs[0].insertAdjacentHTML('beforebegin',
       '<nav aria-label="בעמוד הזה"><strong>בעמוד הזה:</strong> ' + items.join(' · ') + '</nav>');
