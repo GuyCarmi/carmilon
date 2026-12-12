@@ -45,6 +45,19 @@
     else location.href = root;
   };
 
+  // "In this page" list on long pages (5+ sections), like the one written by hand on the vacation page.
+  var art = document.querySelector('article.content');
+  var hs = art ? art.querySelectorAll('h2') : [];
+  if (hs.length >= 5 && !art.querySelector('nav[aria-label="בעמוד הזה"]')) {
+    var items = [];
+    hs.forEach(function (h, i) {
+      if (!h.id) h.id = 's' + (i + 1);
+      items.push('<a href="#' + h.id + '">' + h.textContent + '</a>');
+    });
+    hs[0].insertAdjacentHTML('beforebegin',
+      '<nav aria-label="בעמוד הזה"><strong>בעמוד הזה:</strong> ' + items.join(' · ') + '</nav>');
+  }
+
   // WhatsApp share at the bottom of every page (not on search).
   // On the home page it goes in the top section, under the search box.
   if (!location.pathname.endsWith('/search.html'))
