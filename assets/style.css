@@ -177,3 +177,12 @@ th { background: var(--navy-600); color: var(--gold-soft); }
 .search-status { color: var(--muted); margin-top: 1rem; }
 
 bdi[dir="ltr"] { white-space: nowrap; }
+
+/* New-keva checklist */
+.checklist { list-style: none; padding: 0; }
+.checklist li { padding: .6rem 0; border-bottom: 1px solid rgba(212,175,55,.15); }
+.checklist label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+.checklist input { accent-color: var(--gold); width: 1.25rem; height: 1.25rem; flex: none; margin-top: .2rem; }
+.checklist input:checked + span { opacity: .6; text-decoration: line-through; }
+.checklist a { display: inline-block; margin-inline-start: 2.3rem; font-size: .9rem; }
+.checklist a + a { margin-inline-start: 0; }
